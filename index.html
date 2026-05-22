@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="wrapper">
+      <header>
+        <h1>TIC<span class="accent">TAC</span>TOE</h1>
+        <p class="subtitle">Two players · One board · No mercy</p>
+      </header>
+
+      <div class="scoreboard">
+        <div class="score-card" id="card-x">
+          <span class="score-sym x-sym">X</span>
+          <span class="score-label">Player X</span>
+          <span class="score-num" id="score-x">0</span>
+        </div>
+        <div class="score-card draws">
+          <span class="score-sym draw-sym">=</span>
+          <span class="score-label">Draws</span>
+          <span class="score-num" id="score-d">0</span>
+        </div>
+        <div class="score-card" id="card-o">
+          <span class="score-sym o-sym">O</span>
+          <span class="score-label">Player O</span>
+          <span class="score-num" id="score-o">0</span>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="turn-indicator" id="turn-x">
+          <span class="dot x-dot"></span>X
+        </div>
+        <p class="status-msg" id="status">Player X's turn</p>
+        <div class="turn-indicator" id="turn-o">
+          O<span class="dot o-dot"></span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="game" id="board">
+          <button class="box" data-i="0"></button>
+          <button class="box" data-i="1"></button>
+          <button class="box" data-i="2"></button>
+          <button class="box" data-i="3"></button>
+          <button class="box" data-i="4"></button>
+          <button class="box" data-i="5"></button>
+          <button class="box" data-i="6"></button>
+          <button class="box" data-i="7"></button>
+          <button class="box" data-i="8"></button>
+        </div>
+      </div>
+
+      <button class="btn-reset" id="reset">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M1 4v6h6" />
+          <path d="M3.51 15a9 9 0 1 0 .49-3.5" />
+        </svg>
+        New Game
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
