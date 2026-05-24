@@ -349,6 +349,10 @@ h1 .accent {
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
   cursor: pointer;
   transition:
     background 0.2s,
@@ -400,4 +404,22 @@ h1 .accent {
     font-size: 1.8rem;
     letter-spacing: 4px;
   }
+}
+
+/* Styling for when an X is placed */
+.xDot-placed {
+  color: var(--x-color);
+  border-color: rgba(167, 139, 250, 0.4);
+  background: rgba(167, 139, 250, 0.08);
+  text-shadow: 0 0 16px var(--x-glow);
+  animation: pop-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Styling for when an O is placed */
+.oDot-placed {
+  color: var(--o-color);
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.08);
+  text-shadow: 0 0 16px var(--o-glow);
+  animation: pop-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }

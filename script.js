@@ -18,6 +18,10 @@ let scoreX = document.querySelector("#score-x");
 let scoreO = document.querySelector("#score-o");
 let scoreD = document.querySelector("#score-d");
 let reset = document.querySelector("#reset");
+let oDot = document.querySelector(".o-dot");
+let xDot = document.querySelector(".x-dot");
+let oTurn = document.querySelector("#turn-o");
+let xTurn = document.querySelector("#turn-x");
 
 boxes.forEach((box) => {
   box.addEventListener("click", () => {
@@ -27,10 +31,18 @@ boxes.forEach((box) => {
       box.innerText = "O";
       turnO = false;
       turnStatus.innerText = "Player X's Turn";
+      oDot.classList.add("oDot-placed");
+      xTurn.style.color = "rgba(255, 255, 255, 0.2)";
+      xDot.classList.remove("xDot-placed");
+      oTurn.style.color = "rgba(240, 8, 8, 0.2)";
     } else {
       box.innerText = "X";
       turnO = true;
       turnStatus.innerText = "Player O's Turn";
+      xDot.classList.add("xDot-placed");
+      oTurn.style.color = "rgba(255, 255, 255, 0.2)";
+      oDot.classList.remove("oDot-placed");
+      xTurn.style.color = "rgba(240, 8, 8, 0.2)";
     }
     box.disabled = true;
     let winner = checkWinner();
@@ -45,7 +57,7 @@ boxes.forEach((box) => {
     }
     if (winner === "X") {
       disableAllButtons();
-      scoreX.innerText = parseInt(scoreO.innerText, 10) + 1;
+      scoreX.innerText = parseInt(scoreX.innerText, 10) + 1;
       setTimeout(() => {
         resetGameBoard();
         enableButtons();
@@ -65,6 +77,21 @@ const checkWinner = () => {
 
     if (pos1Val != "" && pos2Val != "" && pos3Val != "") {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
+        if (pos1Val === "O") {
+          boxes[pattern[0]].innerText = "WIN";
+          boxes[pattern[0]].style.color = "#2ecc71";
+          boxes[pattern[1]].innerText = "WIN";
+          boxes[pattern[1]].style.color = "#2ecc71";
+          boxes[pattern[2]].innerText = "WIN";
+          boxes[pattern[2]].style.color = "#2ecc71";
+        } else {
+          boxes[pattern[0]].innerText = "WIN";
+          boxes[pattern[0]].style.color = "#a78bfa";
+          boxes[pattern[1]].innerText = "WIN";
+          boxes[pattern[1]].style.color = "#a78bfa";
+          boxes[pattern[2]].innerText = "WIN";
+          boxes[pattern[2]].style.color = "#a78bfa";
+        }
         return pos1Val;
       }
     }
@@ -74,6 +101,7 @@ const checkWinner = () => {
 resetGameBoard = () => {
   boxes.forEach((box) => {
     box.innerText = "";
+    box.style.color = "";
   });
   console.log("Game Board Reset");
 };
